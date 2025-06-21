@@ -6,6 +6,7 @@ import { SearchFilters } from './search-filters';
 import configPromise from '@payload-config'
 import { getPayload } from "payload";
 import { Category } from '@/payload-types';
+import { CustomCategory } from './types';
 
 interface Props{
     children: React.ReactNode;
@@ -24,11 +25,12 @@ const Layout = async ({children}: Props) => {
     where: {
       parent: {
         exists: false,
-      }
-    }
+      },
+    },
+    sort: "name"
   })
 
-  const formattedData = data.docs.map((doc) => ({
+  const formattedData: CustomCategory[] = data.docs.map((doc) => ({
     ...doc,
     subcategories: (doc.subcategories?.docs ?? []).map((doc) => ({
     ...(doc as Category),
@@ -36,8 +38,7 @@ const Layout = async ({children}: Props) => {
     }))
   }))
 
-  console.log(data);
-  console.log(formattedData);
+ 
 
   return (
     <div className='flex flex-col min-h-screen'>

@@ -2,13 +2,14 @@
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Category } from "@/payload-types";
 import { useRef, useState } from "react";
 import { useDropdownPosition } from "./use-dropdown-position";
 import { SubcategoryMenu } from "./subcategory-menu";
+import { CustomCategory } from "../types";
+import Link from "next/link";
 
 interface CategoryDropdownProps{
-    category: Category;
+    category: CustomCategory;
     isActive?: boolean;
     isNavigationHovered?: boolean;
 }
@@ -34,20 +35,32 @@ export const CategoryDropdown = ({
 
     const dropdownPosition = getDropdownPosition();
 
+    const toggleDropdown = () => {
+        if(category.subcategories?.docs?.length){
+            setIsOpen(!isOpen);
+        }
+    }
+
     return(
         <div
             className="relative"
             ref= {dropdownRef}
             onMouseEnter={onMouseEnter}
-            onMouseLeave={onMouseLeave}            
+            onMouseLeave={onMouseLeave}
+            //onClick={toggleDropdown}            
         >
             <div className="relative"            >
                 <Button className ={ cn(
                     "h-11 px-4 bg-transparent border-transparent rounded-full hover:bg-black hover:border-primary text-black hover:text-white",
-                    isActive && !isNavigationHovered && "bg-black hover:text-white border-primary"
-                )
-                } >
-                    {category.name}
+                    isActive && !isNavigationHovered && "bg-black text-white hover:text-white border-primary",
+                    isOpen && "bg-black text-white"
+                )} 
+                >
+                    <Link
+                        href={ `/${category.slug ==="all" ?"" :category.slug}`}
+                    >
+                        {category.name}
+                    </Link>
                 </Button>
                 {category.subcategories && category.subcategories.length > 0 && (
                     <div 
