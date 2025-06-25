@@ -7,11 +7,11 @@ import { useQuery } from "@tanstack/react-query";
 
 export default function Home() {
   const trcp = useTRPC();
-  const categories = useQuery(trcp.categories.getMany.queryOptions())
+  const {data} = useQuery(trcp.auth.session.queryOptions())
 
   return (
     <div>
-        {/*JSON.stringify(categories.data, null, 2)*/}
+        {JSON.stringify(data?.user, null, 2)}
     </div>
     
   );
