@@ -1,7 +1,6 @@
-import { SignInView } from '@/modules/views/sign-in-view'
+import { SignInView } from '@/modules/auth/views/sign-in-view';
 import { caller } from '@/trpc/server'
 import { redirect } from 'next/navigation';
-import React from 'react'
 
 const Page = async () => {
   const session = await caller.auth.session();
