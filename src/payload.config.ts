@@ -10,6 +10,7 @@ import sharp from 'sharp'
 import { Users } from './collections/Users';
 import { Media } from './collections/Media';
 import { Categorias } from './collections/Categorias';
+import { Products } from './collections/Products'
 
 
 
@@ -23,7 +24,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Categorias],
+  collections: [Users, Media, Categorias, Products],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
