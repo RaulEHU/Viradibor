@@ -11,6 +11,7 @@ import { Users } from './collections/Users';
 import { Media } from './collections/Media';
 import { Categorias } from './collections/Categorias';
 import { Products } from './collections/Products'
+import { Tags } from './collections/Tags'
 
 
 
@@ -24,7 +25,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Categorias, Products],
+  collections: [Users, Media, Categorias, Products, Tags],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
