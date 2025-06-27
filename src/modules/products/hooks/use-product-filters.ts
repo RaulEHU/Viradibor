@@ -1,6 +1,6 @@
 import { useQueryStates, parseAsString, parseAsArrayOf, parseAsStringLiteral } from "nuqs";
 
-const sortValues = ["precio_max", "precio_min", "novedades"]
+const sortValues = ["precio_max", "precio_min", "novedades"] as const
 
 const params = {
   sort: parseAsStringLiteral(sortValues).withDefault("novedades"),
