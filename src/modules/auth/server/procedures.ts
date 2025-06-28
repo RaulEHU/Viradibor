@@ -3,6 +3,7 @@ import { headers as getHeaders } from "next/headers";
 import { TRPCError } from "@trpc/server";
 import { loginSchema, registerSchema } from "../schemas";
 import { generateAuthCookie } from "../utils";
+import { te } from "date-fns/locale";
 
 
 export const authRouter = createTRPCRouter({
@@ -37,12 +38,26 @@ export const authRouter = createTRPCRouter({
       });
     }
 
+    const tenant = await ctx.db.create({
+      collection: "tenants",
+      data: {
+        name: input.username,
+        slug: input.username,
+        stripeAccountId: "test"
+      }
+    })
+
     await ctx.db.create({
       collection: "users",
       data: {
         email: input.email,
         username: input.username,
         password: input.password, //Payload lo transformará en hash
+        tenants: [
+          {
+            tenant: tenant.id,
+          }
+        ]
       },
     });
 
