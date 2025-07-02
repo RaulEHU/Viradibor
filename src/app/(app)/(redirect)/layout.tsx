@@ -1,0 +1,31 @@
+import  { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import { Navbar } from '../../../modules/categories/components/navbar'
+import { Footer } from '../../../modules/categories/components/footer';
+import { SearchFilters, SearchFiltersSkeleton } from '../../../modules/categories/components/search-filters';
+import { getQueryClient, trpc } from '@/trpc/server';
+import { Suspense } from "react";
+
+
+interface Props{
+    children: React.ReactNode;
+}
+
+const Layout = async ({children}: Props) => {
+
+  const queryClient = getQueryClient();
+  void queryClient.prefetchQuery(
+    trpc.categories.getMany.queryOptions(),
+  ); 
+
+  return (
+    <div className='flex flex-col min-h-screen'>
+        <Navbar/>
+        <div className='flex-1'>
+          {children}
+        </div> 
+        <Footer />
+    </div>
+  )
+}
+
+export default Layout
