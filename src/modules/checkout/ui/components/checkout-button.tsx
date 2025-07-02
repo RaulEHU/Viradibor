@@ -18,7 +18,7 @@ export const CheckoutButton = ({
 
   return (
     <Button asChild className={cn("bg-amber-700", className)}>
-      <Link href={`/carrito`}>
+      <Link href={`${generateTenantURL(tenantSlug)}/carrito`}>
         <ShoppingCartIcon /> {totalItems > 0 ? totalItems : ""}
       </Link>
     </Button>
