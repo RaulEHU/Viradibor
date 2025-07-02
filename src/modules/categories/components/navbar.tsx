@@ -10,6 +10,7 @@ import { NavbarSidebar } from './navbar-sidebar';
 import { MenuIcon } from 'lucide-react';
 import { useTRPC } from '@/trpc/client';
 import { useQuery } from '@tanstack/react-query';
+import { CheckoutButton } from '@/modules/checkout/ui/components/checkout-button';
 
 const poppins = Poppins({
     subsets: ["latin"],
@@ -42,7 +43,7 @@ const NavbarItem = ({href, children, isActive}: NavbarItemProps) =>{
 const navbarItems = [
     {href:"/", children: "Inicio"},
     {href:"/sobre_nosotros", children: "Sobre nosotros"},
-    {href:"/caracteristicas", children: "Caracteristicas"},
+    {href:"/para-productores", children: "¿Eres productor?"},
     {href:"/tarifas", children: "Tarifas"},
     {href:"/contacto", children: "Contacto"},
 ]
@@ -55,10 +56,10 @@ export const Navbar = () => {
     const session = useQuery(trpc.auth.session.queryOptions());
 
   return (
-    <nav className='h20 flex border-b justify-between font-medium bg-white'>
+    <nav className='mt-8 pb-8 flex justify-between font-medium bg-transparent'>
         <Link href="/" className="pl-6 flex items-center">
             <span className={cn("text-5xl font semibold", poppins.className)}>
-                My title
+                Viradibor
             </span>
         </Link>
 
@@ -79,6 +80,8 @@ export const Navbar = () => {
                 </NavbarItem>
             ))}
         </div>
+
+        
         
         {session.data?.user ? (
             <div className="hidden lg:flex">
@@ -96,22 +99,23 @@ export const Navbar = () => {
                 <Button
                     asChild
                     variant="secondary"
-                    className="border-l border-t-0 border-b-0 border-r-0 px-12 h-full rounded-none bg-white hover:bg-pink-400 transition-colors text-lg"
+                    className="border-l-0 border-t-0 border-b-0 border-r-0 border px-12 h-full rounded-none bg-gray-100 hover:bg-green-400 transition-colors text-lg"
                 >
                     <Link href="/sign-in">
-                        Log in
+                        Iniciar sesión
                     </Link>
                 </Button>
                 <Button
                     asChild
-                    className="border-l border-t-0 border-b-0 border-r-0 px-12 h-full rounded-none bg-black text-white hover:bg-pink-400 hover:text-black transition-colors text-lg"
+                    className="border-l border-t-0 border-b-0 border-r-0 px-12 h-full rounded-none bg-black text-white hover:bg-green-400 hover:text-black transition-colors text-lg"
                 >
                     <Link href="/sign-up">
-                        Start selling
+                        Registrarse
                     </Link>
                 </Button>
             </div>
         )}
+
 
         <div className="flex lg:hidden items-center justify-center">
             <Button

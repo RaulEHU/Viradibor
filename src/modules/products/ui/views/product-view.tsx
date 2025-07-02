@@ -7,9 +7,20 @@ import { formatCurrency, generateTenantURL } from "@/lib/utils";
 import { useTRPC } from "@/trpc/client";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { LinkIcon, StarIcon } from "lucide-react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
+
+const CartButton = dynamic(
+    //para que se renderice en el navegador y no de el error de hidratación
+  () => import("../components/cart-button").then(
+    (mod) => mod.CartButton,
+  ),
+  {
+    ssr: false,
+  }
+)
 
 interface ProductViewProps {
   productId: string;
@@ -97,11 +108,11 @@ return (
                 <div className="border-t lg:border-t-0 lg:border-l h-full">
                     <div className="flex flex-col gap-4 p-6 border-b">
                     <div className="flex flex-row items-center gap-2">
-                        <Button
-                        className="flex-1 bg-pink-400"
-                        >
-                        Add to cart
-                        </Button>
+                        <CartButton
+                            productId={productId}
+                            tenantSlug={tenantSlug}
+                        />
+                        
                         <Button
                         className="size-12"
                         onClick={() => {}}

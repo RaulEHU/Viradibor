@@ -1,10 +1,9 @@
+import TarifsPage from '@/modules/home/components/tarifs'
 import React from 'react'
 
 const Page = () => {
   return (
-    <div>
-        Sobre nosotros
-    </div>
+    <TarifsPage/>
   )
 }
 

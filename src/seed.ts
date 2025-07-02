@@ -1,141 +1,84 @@
 import { getPayload } from "payload"
 import config from "@payload-config"
 
-const categories = [
+export const categories = [
   {
-    name: "All",
-    slug: "all",
+    name: "Todos los Productos",
+    slug: "todos",
   },
   {
-    name: "Business & Money",
-    color: "#FFB347",
-    slug: "business-money",
+    name: "Carnes y Aves",
+    color: "#C97C5D", // Un color tierra, rústico
+    slug: "carnes-y-aves",
     subcategories: [
-      { name: "Accounting", slug: "accounting" },
-      {
-        name: "Entrepreneurship",
-        slug: "entrepreneurship",
-      },
-      { name: "Gigs & Side Projects", slug: "gigs-side-projects" },
-      { name: "Investing", slug: "investing" },
-      { name: "Management & Leadership", slug: "management-leadership" },
-      {
-        name: "Marketing & Sales",
-        slug: "marketing-sales",
-      },
-      { name: "Networking, Careers & Jobs", slug: "networking-careers-jobs" },
-      { name: "Personal Finance", slug: "personal-finance" },
-      { name: "Real Estate", slug: "real-estate" },
+      { name: "Carne de Vacuno", slug: "carne-vacuno" },
+      { name: "Carne de Cerdo", slug: "carne-cerdo" },
+      { name: "Carne de Cordero y Oveja", slug: "carne-cordero-oveja" },
+      { name: "Aves de Corral (Pollo, Pavo...)", slug: "aves-corral" },
+      { name: "Embutidos y Curados", slug: "embutidos-curados" },
     ],
   },
   {
-    name: "Software Development",
-    color: "#7EC8E3",
-    slug: "software-development",
+    name: "Lácteos y Huevos",
+    color: "#FDEEAA", // Un color crema/amarillo pálido
+    slug: "lacteos-y-huevos",
     subcategories: [
-      { name: "Web Development", slug: "web-development" },
-      { name: "Mobile Development", slug: "mobile-development" },
-      { name: "Game Development", slug: "game-development" },
-      { name: "Programming Languages", slug: "programming-languages" },
-      { name: "DevOps", slug: "devops" },
+      { name: "Quesos", slug: "quesos" },
+      { name: "Leche Fresca", slug: "leche-fresca" },
+      { name: "Yogures y Kéfir", slug: "yogures-kefir" },
+      { name: "Mantequilla", slug: "mantequilla" },
+      { name: "Huevos Ecológicos", slug: "huevos-ecologicos" },
     ],
   },
   {
-    name: "Writing & Publishing",
-    color: "#D8B5FF",
-    slug: "writing-publishing",
+    name: "Frutas y Verduras",
+    color: "#8BC34A", // Un verde fresco y natural
+    slug: "frutas-y-verduras",
     subcategories: [
-      { name: "Fiction", slug: "fiction" },
-      { name: "Non-Fiction", slug: "non-fiction" },
-      { name: "Blogging", slug: "blogging" },
-      { name: "Copywriting", slug: "copywriting" },
-      { name: "Self-Publishing", slug: "self-publishing" },
+      { name: "Fruta de Temporada", slug: "fruta-temporada" },
+      { name: "Verduras y Hortalizas", slug: "verduras-hortalizas" },
+      { name: "Setas y Hongos", slug: "setas-hongos" },
+      { name: "Legumbres Frescas", slug: "legumbres-frescas" },
     ],
   },
   {
-    name: "Other",
-    slug: "other",
-  },
-  {
-    name: "Education",
-    color: "#FFE066",
-    slug: "education",
+    name: "Pescados y Mariscos",
+    color: "#66CCCC", // Un azul verdoso que recuerda al mar
+    slug: "pescados-y-mariscos",
     subcategories: [
-      { name: "Online Courses", slug: "online-courses" },
-      { name: "Tutoring", slug: "tutoring" },
-      { name: "Test Preparation", slug: "test-preparation" },
-      { name: "Language Learning", slug: "language-learning" },
+      { name: "Pescado Fresco Sostenible", slug: "pescado-fresco-sostenible" },
+      { name: "Marisco", slug: "marisco" },
+      { name: "Conservas del Mar", slug: "conservas-del-mar" },
     ],
   },
   {
-    name: "Self Improvement",
-    color: "#96E6B3",
-    slug: "self-improvement",
+    name: "Despensa Ecológica",
+    color: "#E6B325", // Un color dorado como la miel o el aceite
+    slug: "despensa-ecologica",
     subcategories: [
-      { name: "Productivity", slug: "productivity" },
-      { name: "Personal Development", slug: "personal-development" },
-      { name: "Mindfulness", slug: "mindfulness" },
-      { name: "Career Growth", slug: "career-growth" },
+      { name: "Aceites de Oliva", slug: "aceites-oliva" },
+      { name: "Miel y Mermeladas", slug: "miel-y-mermeladas" },
+      { name: "Harinas y Cereales", slug: "harinas-y-cereales" },
+      { name: "Conservas Vegetales", slug: "conservas-vegetales" },
+      { name: "Frutos Secos", slug: "frutos-secos" },
     ],
   },
   {
-    name: "Fitness & Health",
-    color: "#FF9AA2",
-    slug: "fitness-health",
+    name: "Vinos y Bebidas",
+    color: "#8E44AD", // Un color morado oscuro para los vinos
+    slug: "vinos-y-bebidas",
     subcategories: [
-      { name: "Workout Plans", slug: "workout-plans" },
-      { name: "Nutrition", slug: "nutrition" },
-      { name: "Mental Health", slug: "mental-health" },
-      { name: "Yoga", slug: "yoga" },
+      { name: "Vinos Ecológicos", slug: "vinos-ecologicos" },
+      { name: "Cervezas Artesanales", slug: "cervezas-artesanales" },
+      { name: "Zumos y Mostos", slug: "zumos-y-mostos" },
+      { name: "Sidras", slug: "sidras" },
     ],
   },
   {
-    name: "Design",
-    color: "#B5B9FF",
-    slug: "design",
-    subcategories: [
-      { name: "UI/UX", slug: "ui-ux" },
-      { name: "Graphic Design", slug: "graphic-design" },
-      { name: "3D Modeling", slug: "3d-modeling" },
-      { name: "Typography", slug: "typography" },
-    ],
+    name: "Otros",
+    slug: "otros",
   },
-  {
-    name: "Drawing & Painting",
-    color: "#FFCAB0",
-    slug: "drawing-painting",
-    subcategories: [
-      { name: "Watercolor", slug: "watercolor" },
-      { name: "Acrylic", slug: "acrylic" },
-      { name: "Oil", slug: "oil" },
-      { name: "Pastel", slug: "pastel" },
-      { name: "Charcoal", slug: "charcoal" },
-    ],
-  },
-  {
-    name: "Music",
-    color: "#FFD700",
-    slug: "music",
-    subcategories: [
-      { name: "Songwriting", slug: "songwriting" },
-      { name: "Music Production", slug: "music-production" },
-      { name: "Music Theory", slug: "music-theory" },
-      { name: "Music History", slug: "music-history" },
-    ],
-  },
-  {
-    name: "Photography",
-    color: "#FF6B6B",
-    slug: "photography",
-    subcategories: [
-      { name: "Portrait", slug: "portrait" },
-      { name: "Landscape", slug: "landscape" },
-      { name: "Street Photography", slug: "street-photography" },
-      { name: "Nature", slug: "nature" },
-      { name: "Macro", slug: "macro" },
-    ],
-  },
-]
+];
 
 const seed = async () => {
   const payload = await getPayload({ config });
