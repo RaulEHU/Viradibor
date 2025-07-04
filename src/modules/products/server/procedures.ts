@@ -1,9 +1,13 @@
 import { Category, Media, Tenant } from "@/payload-types";
-import { baseProcedure, createTRPCRouter } from "@/trpc/init";
+import { baseProcedure, createTRPCRouter, protectedProcedure } from "@/trpc/init";
 import { Sort, Where } from "payload";
 import z from "zod";
 import { sortValues } from "../search-params";
 import { DEFAULT_LIMIT } from "@/constants";
+import { headers as getHeaders } from "next/headers";
+import { TRPCError } from "@trpc/server";
+import { createProductFormSchema } from "@/modules/productores/server/create-product-form-schema";
+
 
 
 export const productsRouter = createTRPCRouter({
@@ -135,4 +139,55 @@ export const productsRouter = createTRPCRouter({
       }))
     };
   }),
+
+    
+
+    // --- NUEVA MUTACIÓN PARA CREAR PRODUCTOS ---
+  create: protectedProcedure // Usamos el procedimiento protegido
+    .input(createProductFormSchema)
+    .mutation(async ({ ctx, input }) => {
+      // El usuario autenticado está en ctx.user
+      // Suponemos que el 'tenant' es el propio usuario logueado.
+      const headers = await getHeaders();
+      
+      const sessions = await ctx.db.auth({headers});
+
+      const userSlug = sessions.user?.username;
+
+      const tenant = await ctx.db.find({
+        collection: "tenants",
+        depth: 1,
+        where: {
+          slug: {
+            equals: userSlug,
+          }
+        },
+        sort: "name"
+      });
+
+
+
+      if (!tenant) {
+        throw new TRPCError({
+          code: "UNAUTHORIZED",
+          message: "No se pudo identificar al tenant.",
+        });
+          
+      }
+
+      const tenantId = tenant.docs[0]
+
+
+      // Usamos la API local de Payload para crear el documento
+      const newProduct = await ctx.db.create({
+        collection: "products",
+        data: {
+          ...input,
+          tenant: tenantId, // Asignamos el tenant automáticamente
+        },
+      });
+
+      return { success: true, product: newProduct };
+    }),
+
 });
