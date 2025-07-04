@@ -24,8 +24,8 @@ export const Orders: CollectionConfig = {
         relationTo: "products",
         required: true,
         hasMany: false,
-},
-{
+    },
+    {
     name: "stripeCheckoutSessionId",
     type: "text",
     required: true,
