@@ -26,6 +26,12 @@ export const Orders: CollectionConfig = {
         hasMany: false,
     },
     {
+      name: "isSend",
+      type: "checkbox",  //type no puede ser "boolea"
+      required: true,
+      defaultValue: false
+    },
+    {
     name: "stripeCheckoutSessionId",
     type: "text",
     required: true,

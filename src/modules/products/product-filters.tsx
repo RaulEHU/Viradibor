@@ -67,31 +67,32 @@ export const ProductFilters = () => {
     };
 
   return (
-    <div className="border rounded-md bg-white">
-      <div className="p-4 border-b flex items-center justify-between">
-        <p className="font-medium">Filters</p>
+    <aside className="sticky top-0 h-screen w-64 min-w-60 max-w-xs bg-white border-r flex flex-col">
+      <div className="p-4  flex items-center justify-between">
+        <p className="font-medium">Filtros</p>
         {hasAnyFilters && (
           <button className="underline cursor-pointer" onClick={() => onClear()} type="button">
             Eliminar
           </button>
         )} 
       </div>
-      <ProductFilter title="Precio" className="border-b-0">
-        <PriceFilter
-            minPrice={filters.minPrice}
-            maxPrice={filters.maxPrice}
-            onMinPriceChange={(value) => onChange("minPrice", value)}
-            onMaxPriceChange={(value) => onChange("maxPrice", value)}
-        />
-      </ProductFilter>
+      <div className="flex-1 overflow-y-auto">
+        <ProductFilter title="Precio" className="border-b-0">
+          <PriceFilter
+              minPrice={filters.minPrice}
+              maxPrice={filters.maxPrice}
+              onMinPriceChange={(value) => onChange("minPrice", value)}
+              onMaxPriceChange={(value) => onChange("maxPrice", value)}
+          />
+        </ProductFilter>
 
-      <ProductFilter title="Etiquetas" className="border-b-0">
-        <TagsFilter // Error: Cannot find name 'TagsFilter'.
-        value={filters.tags}
-        onChange={(value) => onChange("tags", value)}
-      />
-      </ProductFilter>
-
-    </div>
+        <ProductFilter title="Etiquetas" className="border-b-0">
+          <TagsFilter
+            value={filters.tags}
+            onChange={(value) => onChange("tags", value)}
+          />
+        </ProductFilter>
+      </div>
+    </aside>
   );
 };

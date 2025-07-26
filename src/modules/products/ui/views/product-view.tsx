@@ -123,11 +123,11 @@ return (
                     </div>
                     <div className="p-6">
                         <div className="flex items-center justify-between">
-                            <h3 className="text-xl font-medium">Ratings</h3>
+                            <h3 className="text-xl font-medium">Valoración</h3>
                             <div className="flex items-center gap-x-1 font-medium">
                             <StarIcon className="size-4 fill-black" />
                             <p>({5})</p>
-                            <p className="text-base">{5} ratings</p>
+                            <p className="text-base">{5} Valoraciones</p>
                             </div>
                         </div>
                         <div
@@ -135,7 +135,7 @@ return (
                         >
                             {[5, 4, 3, 2, 1].map((stars) => ( 
                                 <Fragment key={stars}>
-                                <div className="font-medium">{stars} {stars === 1 ? "star" : "stars"}</div>
+                                <div className="font-medium">{stars} {stars === 1 ? "estrella" : "estrellas"}</div>
                                 <Progress
                                     value={6}
                                     className="h-[1lh]"

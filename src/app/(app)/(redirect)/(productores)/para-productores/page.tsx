@@ -7,12 +7,22 @@ import { loadProductFilters } from "@/modules/products/search-params";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { ProductListView } from "@/modules/productores/ui/views/product-list-view";
 
+import { caller } from '@/trpc/server';
+import { redirect } from 'next/navigation';
+
 interface Props {
   searchParams: Promise<SearchParams>;
 };
 
 const Page = async ({ searchParams }: Props) => {
-  const slug = "raul";
+
+  const session = await caller.auth.session();
+
+  if (!session.user) {
+    redirect("/sign-in");
+  }
+
+  const slug = session.user.username;
   const filters = await loadProductFilters(searchParams);
 
   const queryClientProducts = getQueryClient();
@@ -22,12 +32,7 @@ const Page = async ({ searchParams }: Props) => {
     limit: DEFAULT_LIMIT,
   }));
 
-  const queryClientOrders = getQueryClient();
-  void queryClientOrders.prefetchInfiniteQuery(trpc.products.getMany.infiniteQueryOptions({
-    ...filters,
-    tenantSlug: slug,
-    limit: DEFAULT_LIMIT,
-  }));
+ 
 
   return (
     <HydrationBoundary state={dehydrate(queryClientProducts) }>

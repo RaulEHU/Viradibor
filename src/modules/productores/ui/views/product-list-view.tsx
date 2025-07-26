@@ -1,7 +1,7 @@
 import { Suspense } from "react"
 import { AddProductButton } from "../components/add-product-button";
 import { ProductSort } from "@/modules/products/ui/components/product-sort";
-import { ProductList, ProductListSkeleton } from "@/modules/products/ui/components/product-list";
+import { ProductList, ProductListSkeleton } from "@/modules/productores/ui/components/product-list";
 
 
 interface Props {
@@ -21,7 +21,7 @@ export const ProductListView = ({ category, tenantSlug, narrowView }: Props) => 
         
                 <div className="grid grid-cols-1 lg:grid-cols-6 xl:grid-cols-8 gap-y-6 gap-x-12">
                   <div className="lg:col-span-2 xl:col-span-2">
-                    <AddProductButton tenantSlug= "raul"/>
+                    <AddProductButton tenantSlug= "tenantSlug"/>
                   </div>
                   <div className="lg:col-span-4 xl:col-span-6">
                     <Suspense fallback={<ProductListSkeleton narrowView = {narrowView} />}>

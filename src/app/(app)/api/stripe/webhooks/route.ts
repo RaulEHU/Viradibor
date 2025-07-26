@@ -81,10 +81,11 @@ export async function POST(req: Request) {
                     await payload.create({
                         collection: "orders",
                         data: {
-                        stripeCheckoutSessionId: data.id,
-                        user: user.id,
-                        product: item.price.product.metadata.id,
-                        name: item.price.product.name,
+                            stripeCheckoutSessionId: data.id,
+                            user: user.id,
+                            product: item.price.product.metadata.id,
+                            name: item.price.product.name,
+                            isSend: false,
                         },
                     });
                 }

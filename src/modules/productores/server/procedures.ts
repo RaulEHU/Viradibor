@@ -5,7 +5,7 @@ import z from "zod";
 import { DEFAULT_LIMIT } from "@/constants";
 
 
-export const productsRouter = createTRPCRouter({
+export const productoresRouter = createTRPCRouter({
 
   getOne: baseProcedure
     .input(
@@ -80,7 +80,21 @@ export const productsRouter = createTRPCRouter({
       
         return {orders}
     }),
-  
+
+  deleteProduct: baseProcedure
+    .input(
+      z.object({
+        id: z.string(),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const deletedProduct = await ctx.db.delete({
+        collection: "products",
+        id: input.id,
+      });
+
+      return { success: true, deletedProduct };
+    }),
 
 
 });

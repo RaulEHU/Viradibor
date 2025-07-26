@@ -9,6 +9,7 @@ interface ProductCardProps {
   name: string;
   imageUrl?: string | null;
   tenantSlug: string;
+  tenantName: string;
   tenantImageUrl?: string | null;
   reviewRating: number;
   reviewCount: number;
@@ -20,6 +21,7 @@ export const ProductCard = ({
   name,
   imageUrl,
   tenantSlug,
+  tenantName,
   tenantImageUrl,
   reviewRating,
   reviewCount,
@@ -42,7 +44,7 @@ export const ProductCard = ({
         <Image
             alt={name}
             fill
-            src={imageUrl || '/product-card-placehoder.png'}
+            src={imageUrl || '/alitasdepoyo.png'}
             className="object-cover"
         />
         </div>
@@ -59,7 +61,7 @@ export const ProductCard = ({
                     className="rounded-full border shrink-0 size-[16px]"
                 />
                 )}
-                <p className="text-sm underline font-medium">{tenantSlug}</p>
+                <p className="text-sm underline font-medium">Producido por {tenantName}</p>
             </div>
             {reviewCount > 0 && (
                 <div className="flex items-center gap-1">
@@ -71,7 +73,7 @@ export const ProductCard = ({
             )}
         </div>
         <div className="p-4">
-            <div className="relative px-2 py-1 border bg-pink-400 w-fit">
+            <div className="relative px-2 py-1 w-fit">
                 <p className="text-sm font-medium">
                     {formatCurrency(price)}
                 </p>
