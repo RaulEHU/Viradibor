@@ -1,5 +1,5 @@
 import { formatCurrency, generateTenantURL } from "@/lib/utils";
-import { StarIcon } from "lucide-react";
+import { StarRating } from "@/components/star-rating";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -63,14 +63,20 @@ export const ProductCard = ({
                 )}
                 <p className="text-sm underline font-medium">Producido por {tenantName}</p>
             </div>
-            {reviewCount > 0 && (
+            <div className="flex items-center gap-2">
+                <p className="text-sm font-medium">
+                    {reviewCount > 0 ? `${reviewCount} valoraciones` : "Sin valoraciones"}
+                </p>
                 <div className="flex items-center gap-1">
-                    <StarIcon className="size-3.5 fill-black" />
+                    <StarRating
+                        rating={reviewRating}
+                        iconClassName="size-3.5"
+                    />
                     <p className="text-sm font-medium">
-                    {reviewRating} ({reviewCount})
+                        {reviewRating > 0 ? reviewRating.toFixed(1) : "0.0"}
                     </p>
                 </div>
-            )}
+            </div>
         </div>
         <div className="p-4">
             <div className="relative px-2 py-1 w-fit">
