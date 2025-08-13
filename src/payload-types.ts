@@ -75,6 +75,7 @@ export interface Config {
     tenants: Tenant;
     orders: Order;
     reviews: Review;
+    ratings: Rating;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
@@ -93,6 +94,7 @@ export interface Config {
     tenants: TenantsSelect<false> | TenantsSelect<true>;
     orders: OrdersSelect<false> | OrdersSelect<true>;
     reviews: ReviewsSelect<false> | ReviewsSelect<true>;
+    ratings: RatingsSelect<false> | RatingsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
@@ -264,8 +266,19 @@ export interface Order {
  */
 export interface Review {
   id: string;
-  rating?: ('1' | '2' | '3' | '4' | '5') | null;
   description?: string | null;
+  product?: (string | null) | Product;
+  user?: (string | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ratings".
+ */
+export interface Rating {
+  id: string;
+  value?: ('1' | '2' | '3' | '4' | '5') | null;
   product?: (string | null) | Product;
   user?: (string | null) | User;
   updatedAt: string;
@@ -309,6 +322,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'reviews';
         value: string | Review;
+      } | null)
+    | ({
+        relationTo: 'ratings';
+        value: string | Rating;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -462,8 +479,18 @@ export interface OrdersSelect<T extends boolean = true> {
  * via the `definition` "reviews_select".
  */
 export interface ReviewsSelect<T extends boolean = true> {
-  rating?: T;
   description?: T;
+  product?: T;
+  user?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ratings_select".
+ */
+export interface RatingsSelect<T extends boolean = true> {
+  value?: T;
   product?: T;
   user?: T;
   updatedAt?: T;

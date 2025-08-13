@@ -18,7 +18,7 @@ import { Tenants } from './collections/Tenants'
 import { Config } from './payload-types'
 import { Orders } from './collections/Orders'
 import { Reviews } from './collections/Reviews'
-
+import { Ratings } from './collections/Ratings'
 
 
 const filename = fileURLToPath(import.meta.url)
@@ -31,7 +31,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Categorias, Products, Tags, Tenants, Orders, Reviews],
+  collections: [Users, Media, Categorias, Products, Tags, Tenants, Orders, Reviews, Ratings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
