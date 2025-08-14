@@ -53,7 +53,7 @@ export const ProductList = ({ category, tenantSlug, narrowView }: Props) => {
             key={product.id}
             id={product.id}
             name={product.name}
-            imageUrl={product.image?.filename}
+            imageUrl={product.image?.url}
             tenantSlug={product.tenant?.slug}
             tenantName={product.tenant?.name || 'Productor'}
             tenantImageUrl={product.tenant.image?.url}
