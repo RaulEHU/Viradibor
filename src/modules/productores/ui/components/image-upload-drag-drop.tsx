@@ -27,6 +27,8 @@ export const ImageUploadDragDrop: React.FC<ImageUploadDragDropProps> = ({
       if (acceptedFiles.length === 0) return;
 
       const file = acceptedFiles[0];
+
+      if (!file) return;
       
       // Validar tipo de archivo
       if (!file.type.startsWith("image/")) {

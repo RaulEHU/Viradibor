@@ -3,7 +3,6 @@ import { headers as getHeaders } from "next/headers";
 import { TRPCError } from "@trpc/server";
 import { loginSchema, registerSchema } from "../schemas";
 import { generateAuthCookie, removeAuthCookie } from "../utils";
-import { te } from "date-fns/locale";
 
 
 export const authRouter = createTRPCRouter({

@@ -10,6 +10,9 @@ import { ProductListView } from "@/modules/productores/ui/views/product-list-vie
 import { caller } from '@/trpc/server';
 import { redirect } from 'next/navigation';
 
+export const dynamic = 'force-dynamic';
+
+
 interface Props {
   searchParams: Promise<SearchParams>;
 };

@@ -7,13 +7,15 @@ import { Button } from "@/components/ui/button";
 import { useTRPC } from "@/trpc/client";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
+import { TRPCClientErrorBase } from "@trpc/client";
+import { DefaultErrorShape } from "@trpc/server/unstable-core-do-not-import";
 
 interface ProductCardProps {
   id: string;
   name: string;
   imageUrl?: string | null;
   tenantSlug: string;
-  tenantName: string;
+  tenantName?: string;
   tenantImageUrl?: string | null;
   reviewRating: number;
   reviewCount: number;
@@ -25,7 +27,6 @@ export const ProductCard = ({
   name,
   imageUrl,
   tenantSlug,
-  tenantName,
   tenantImageUrl,
   reviewRating,
   reviewCount,
@@ -41,7 +42,7 @@ export const ProductCard = ({
       // Recargar la página para actualizar la lista
       window.location.reload();
     },
-    onError: (error: any) => {
+    onError: (error: TRPCClientErrorBase<DefaultErrorShape>) => {
       console.error("Error al eliminar el producto:", error);
       setIsDeleting(false);
     },
