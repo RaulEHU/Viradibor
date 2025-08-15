@@ -1,4 +1,4 @@
-import { Category, Media, Tenant } from "@/payload-types";
+import { Media, Tenant } from "@/payload-types";
 import { baseProcedure, createTRPCRouter } from "@/trpc/init";
 import { Sort, Where } from "payload";
 import z from "zod";
@@ -34,7 +34,7 @@ export const productoresRouter = createTRPCRouter({
   ).query(async ({ctx, input}) => {
 
     const where: Where = {};
-    let sort: Sort = "-updatedAt";
+    const sort: Sort = "-updatedAt";
 
     
     const data = await ctx.db.find({

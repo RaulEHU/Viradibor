@@ -6,7 +6,6 @@ import { useTRPC } from "@/trpc/client";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import { DEFAULT_BG_COLOR } from "@/modules/home/constants";
-import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { BreadcrumbNavigation } from "./breadcrumb-navigation";
 
 

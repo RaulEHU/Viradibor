@@ -1,13 +1,11 @@
 "use client"
 
 import { Input } from "@/components/ui/input"
-import { BookmarkCheckIcon, ListFilterIcon, SearchIcon } from "lucide-react"
+import { ListFilterIcon, SearchIcon } from "lucide-react"
 import { CategoriesSidebar } from "./categories-sidebar"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { useTRPC } from "@/trpc/client"
-import { useQuery } from "@tanstack/react-query"
-import Link from "next/link"
+
 
 interface Props{
     disabled?: boolean;
@@ -18,8 +16,6 @@ export const SearchInput = ({
     }: Props) => {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false)
     
-    const trpc = useTRPC();
-    const session = useQuery(trpc.auth.session.queryOptions());
 
     return(
         <div className="flex items-center gap-2 w-full">

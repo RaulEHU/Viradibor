@@ -1,9 +1,6 @@
-import  { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { Navbar } from '../../../modules/categories/components/navbar'
 import { Footer } from '../../../modules/categories/components/footer';
-import { SearchFilters, SearchFiltersSkeleton } from '../../../modules/categories/components/search-filters';
 import { getQueryClient, trpc } from '@/trpc/server';
-import { Suspense } from "react";
 
 
 interface Props{

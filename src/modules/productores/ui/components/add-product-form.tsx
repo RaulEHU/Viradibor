@@ -158,7 +158,7 @@ export const CreateProductForm = () => {
         <FormField
           control={form.control}
           name="image"
-          render={({ field }) => (
+          render={({  }) => (
             <FormItem>
               <FormLabel>Imagen del Producto</FormLabel>
               <FormControl>

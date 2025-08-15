@@ -11,6 +11,8 @@ export const GET = async (request: Request) => {
   })
 
   return Response.json({
+    data,
+    request,
     message: 'This is an example of a custom route.',
   })
 }

@@ -4,11 +4,7 @@ import React from 'react';
 
 // Un componente de icono simple como placeholder.
 // Te recomiendo usar una librería como 'react-icons' o 'heroicons' para iconos reales en SVG.
-const CheckIcon = () => (
-  <svg className="h-6 w-6 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-  </svg>
-);
+
 
 export const AboutUs = () => {
   return (

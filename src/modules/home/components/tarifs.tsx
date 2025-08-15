@@ -1,4 +1,5 @@
 "use client"
+import Link from 'next/link';
 import React, { useState } from 'react';
 
 // Un componente de icono simple como placeholder.
@@ -119,12 +120,12 @@ const TarifsPage = () => {
         {/* --- Cierre  */}
         <div className="mt-20 text-center">
             <h2 className="text-2xl font-bold text-gray-800">¿Listo para empezar a vender o a comprar de forma diferente?</h2>
-            <a 
+            <Link 
               href="/contacto" // Cambia esto por tu ruta de contacto
               className="mt-6 inline-block bg-green-600 text-white font-bold py-3 px-8 rounded-full text-lg hover:bg-green-700 transition-colors duration-300 shadow-lg"
             >
               Contacta con nosotros
-            </a>
+            </Link>
         </div>
       </div>
     </div>

@@ -8,7 +8,7 @@ interface Props {
 
 }
 
-export const AddProductButton = ({ tenantSlug,}: Props) => {
+export const AddProductButton = ({ }: Props) => {
   const router = useRouter();
 
   return (
