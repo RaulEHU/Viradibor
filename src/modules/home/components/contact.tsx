@@ -126,7 +126,7 @@ export const Contact = () => {
                 <div className="mt-4 space-y-2 text-gray-600">
                   <p>
                     <strong>Atención al Cliente:</strong><br/>
-                    <a href="tel:+34000000000" className="text-green-600 hover:underline">[Tu número de teléfono]</a>
+                    <a href="tel:+34000000000" className="text-green-600 hover:underline">+34 600 000 000</a>
                   </p>
                   <p className="text-sm text-gray-500">
                     Lunes a Viernes de 9:00 a 18:00

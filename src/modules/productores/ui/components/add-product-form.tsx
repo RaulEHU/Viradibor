@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { useMutation, useSuspenseQuery } from "@tanstack/react-query";
+import { useState } from "react";
 
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -16,10 +17,14 @@ import { Textarea } from "@/components/ui/textarea"; // Para la descripción
 
 import { useTRPC } from "@/trpc/client";
 import { createProductFormSchema, CreateProductFormValues } from "../../server/create-product-form-schema";
+import { ImageUploadDragDrop } from "./image-upload-drag-drop";
+import { useImageUpload } from "../../hooks/use-image-upload";
 
 export const CreateProductForm = () => {
   const router = useRouter();
   const trpc = useTRPC();
+  const [selectedImageId, setSelectedImageId] = useState<string>("");
+  const { uploadImage, isUploading: isImageUploading } = useImageUpload();
 
   // Queries para poblar los desplegables
   const {data} = useSuspenseQuery(trpc.categories.getMany.queryOptions());
@@ -59,11 +64,30 @@ export const CreateProductForm = () => {
     },
   });
 
+  // Función para manejar la subida de imagen
+  const handleImageUpload = async (file: File) => {
+    const imageId = await uploadImage(file);
+    if (imageId) {
+      setSelectedImageId(imageId);
+      form.setValue("image", imageId);
+    }
+  };
+
+  // Función para remover la imagen
+  const handleImageRemove = () => {
+    setSelectedImageId("");
+    form.setValue("image", "");
+  };
+
   // La función onSubmit ahora llama a `createProduct.mutate`, que está
   // correctamente tipada y lista para usarse.
   const onSubmit = (values: CreateProductFormValues) => {
+    if (!selectedImageId) {
+      toast.error("Debes seleccionar una imagen para el producto");
+      return;
+    }
     
-    createProduct.mutate(values)
+    createProduct.mutate(values);
   };
 
   return (
@@ -136,15 +160,28 @@ export const CreateProductForm = () => {
           name="image"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>ID de la Imagen</FormLabel>
-              <FormControl><Input placeholder="ID de la imagen subida" {...field} /></FormControl>
+              <FormLabel>Imagen del Producto</FormLabel>
+              <FormControl>
+                <ImageUploadDragDrop
+                  onImageUpload={handleImageUpload}
+                  onImageRemove={handleImageRemove}
+                  currentImage={selectedImageId}
+                />
+              </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
 
-        <Button type="submit" >
-          Crear Producto
+        <Button 
+          type="submit" 
+          disabled={createProduct.isPending || isImageUploading}
+          className="w-full"
+        >
+          {createProduct.isPending || isImageUploading 
+            ? "Procesando..." 
+            : "Crear Producto"
+          }
         </Button>
       </form>
     </Form>

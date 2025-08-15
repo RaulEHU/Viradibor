@@ -14,3 +14,8 @@ export const generateAuthCookie = async ({prefix, value}: Props) =>{
       path: "/",
     });
 }
+
+export const removeAuthCookie = async ({prefix}: {prefix: string}) =>{
+    const cookies = await getCookies();
+    cookies.delete(`${prefix}-token`);
+}
