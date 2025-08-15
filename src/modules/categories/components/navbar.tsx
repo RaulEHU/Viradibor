@@ -9,8 +9,9 @@ import React, { Children, use, useState } from 'react'
 import { NavbarSidebar } from './navbar-sidebar';
 import { MenuIcon } from 'lucide-react';
 import { useTRPC } from '@/trpc/client';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { CheckoutButton } from '@/modules/checkout/ui/components/checkout-button';
+import { useRouter } from 'next/navigation';
 
 const poppins = Poppins({
     subsets: ["latin"],
@@ -51,9 +52,22 @@ const navbarItems = [
 export const Navbar = () => {
     const pathname = usePathname();
     const [isSidebarOpen, setisSidebarOpen] =useState(false);
+    const router = useRouter();
 
     const trpc = useTRPC();
+    const queryClient = useQueryClient();
     const session = useQuery(trpc.auth.session.queryOptions());
+    
+    const logout = useMutation(trpc.auth.logout.mutationOptions({
+        onSuccess: async () => {
+            await queryClient.invalidateQueries(trpc.auth.session.queryFilter());
+            router.push("/");
+        },
+    }));
+
+    const handleLogout = () => {
+        logout.mutate();
+    };
 
   return (
     <nav className='mt-8 pb-8 flex justify-between font-medium bg-transparent'>
@@ -86,12 +100,11 @@ export const Navbar = () => {
         {session.data?.user ? (
             <div className="hidden lg:flex">
                 <Button
-                    asChild
+                    onClick={handleLogout}
+                    disabled={logout.isPending}
                     className="border-l border-t-0 border-b-0 border-r-0 px-12 h-full rounded-none bg-black text-white hover:bg-pink-400 hover:text-black transition-colors text-lg"
                 >
-                    <Link href="/admin">
-                        Panel
-                    </Link>
+                    {logout.isPending ? "Cerrando..." : "Cerrar sesión"}
                 </Button>
             </div>
         ): (

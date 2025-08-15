@@ -35,16 +35,7 @@ export const SearchInput = ({
             >
             <ListFilterIcon />
             </Button>
-            {session.data?.user &&(
-                <Button
-                    asChild
-                >
-                    <Link href="/library">
-                        <BookmarkCheckIcon/>
-                        Librería
-                    </Link>
-                </Button>
-            )}
+            
         </div>
     )
 }

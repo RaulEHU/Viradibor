@@ -5,6 +5,7 @@ import { getQueryClient, trpc } from "@/trpc/server";
 
 import { ProductListView } from "@/modules/products/ui/views/product-list-view";
 import { loadProductFilters } from "@/modules/products/search-params";
+import { TenantDescription } from "@/modules/tenants/ui/components/tenant-description";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 
 interface Props {
@@ -25,7 +26,10 @@ const Page = async ({ params, searchParams }: Props) => {
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <ProductListView tenantSlug={slug} narrowView/>
+      <div className="px-4 lg:px-12 py-6">
+        <TenantDescription slug={slug} />
+        <ProductListView tenantSlug={slug} narrowView/>
+      </div>
     </HydrationBoundary>
   );
 }

@@ -2,7 +2,7 @@ import { baseProcedure, createTRPCRouter } from "@/trpc/init";
 import { headers as getHeaders } from "next/headers";
 import { TRPCError } from "@trpc/server";
 import { loginSchema, registerSchema } from "../schemas";
-import { generateAuthCookie } from "../utils";
+import { generateAuthCookie, removeAuthCookie } from "../utils";
 import { te } from "date-fns/locale";
 
 
@@ -105,6 +105,14 @@ export const authRouter = createTRPCRouter({
     })
 
     return data;
+  }),
+
+  logout: baseProcedure.mutation(async ({ ctx }) => {
+    await removeAuthCookie({
+      prefix: ctx.db.config.cookiePrefix,
+    });
+    
+    return { success: true };
   }),
 
 });

@@ -4,7 +4,6 @@ import { Sort, Where } from "payload";
 import z from "zod";
 import { DEFAULT_LIMIT } from "@/constants";
 
-
 export const productoresRouter = createTRPCRouter({
 
   getOne: baseProcedure

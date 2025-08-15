@@ -26,6 +26,15 @@ export const Tenants: CollectionConfig = {
         },
     },
     {
+      name: "description",
+      type: "text",
+      required: false,
+      unique: false,
+      admin: {
+          description: "Esta es la descripción de la tienda",
+      },
+    },
+    {
         name: "image",
         type: "upload",
         relationTo: "media",
